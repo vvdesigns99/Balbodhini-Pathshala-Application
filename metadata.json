@@ -1,0 +1,6 @@
+{
+  "name": "Balbodhini Pathshala",
+  "description": "Devotional digital learning platform for Pushtimarg Bal Sanskar featuring Paath, Shlok, Stotra, Kirtan, Katha Sansar, synchronized audio chanting, teacher portals, and DPDP Act 2023 compliant air-gapped child privacy guardrails.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

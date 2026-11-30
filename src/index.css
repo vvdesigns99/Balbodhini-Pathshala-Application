@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-bg-canvas: #FDFBF7;
+    --color-navy: #0F3460;
+    --color-gold: #D4AF37;
+    --color-saffron: #F2994A;
+    --color-teal: #1A535C;
+    --color-rose: #F78FB3;
+    --color-text-main: #2D3436;
+  }
+
+  body {
+    background-color: #FDFBF7;
+    color: #2D3436;
+    font-family: 'Outfit', 'Tiro Devanagari Hindi', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    touch-action: manipulation;
+  }
+}
+
+.font-devanagari {
+  font-family: 'Tiro Devanagari Hindi', 'Rozha One', 'Yatra One', serif;
+}
+
+.font-heading {
+  font-family: 'Rozha One', 'Yatra One', 'Tiro Devanagari Hindi', serif;
+}
+
+.font-display {
+  font-family: 'Cinzel', 'Rozha One', serif;
+}
+
+/* Warm Organic Devotional Card Shadows */
+.cultural-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 24px;
+  box-shadow: 0 4px 20px -2px rgba(15, 52, 96, 0.05), 0 2px 6px -1px rgba(212, 175, 55, 0.08);
+}
+
+.cultural-card-hero {
+  background: #FFFFFF;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 32px;
+  box-shadow: 0 10px 30px -4px rgba(15, 52, 96, 0.08), 0 4px 10px -2px rgba(212, 175, 55, 0.12);
+}
+
+.cultural-card-blue {
+  background: linear-gradient(135deg, #0F3460 0%, #08203E 100%);
+  color: #FDFBF7;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 24px;
+  box-shadow: 0 8px 30px -4px rgba(15, 52, 96, 0.3);
+}
+
+/* Custom scrollbar for devotional reader */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FDFBF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8860B;
+}
+

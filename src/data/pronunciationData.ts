@@ -1,0 +1,506 @@
+import { PronunciationEntry } from '../types';
+
+export const INITIAL_PRONUNCIATION_DICTIONARY: PronunciationEntry[] = [
+  // -------------------------------------------------------------------------
+  // 1. पुष्टिमार्गीय स्वरूप एवं आचार्य नाम (Pushtimarg Swaroop & Acharya Names)
+  // -------------------------------------------------------------------------
+  {
+    id: 'dict-1',
+    word: 'श्रीनाथजी',
+    writtenForm: 'श्रीनाथजी',
+    phoneticSpoken: 'श्री नाथ जी',
+    category: 'pushtimarg_names',
+    notes: 'पुष्टिमार्ग के प्रधान इष्टदेव (देवदमन श्रीनाथजी)',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-2',
+    word: 'श्रीठाकुरजी',
+    writtenForm: 'श्रीठाकुरजी',
+    phoneticSpoken: 'श्री ठाकुर जी',
+    category: 'pushtimarg_names',
+    notes: 'सेवा स्वरूप बालकृष्ण लाल',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-3',
+    word: 'श्रीमन्महाप्रभुजी',
+    writtenForm: 'श्रीमन्महाप्रभुजी',
+    phoneticSpoken: 'श्रीमन महाप्रभु जी',
+    category: 'pushtimarg_names',
+    notes: 'पुष्टिमार्ग प्रवर्तक जगद्गुरु श्रीवल्लभाचार्य महाप्रभुजी',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-4',
+    word: 'श्रीवल्लभ',
+    writtenForm: 'श्रीवल्लभ',
+    phoneticSpoken: 'श्री वल्लभ',
+    category: 'pushtimarg_names',
+    notes: 'श्री महाप्रभुजी का नाम',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-5',
+    word: 'श्रीवल्लभाचार्यजी',
+    writtenForm: 'श्रीवल्लभाचार्यजी',
+    phoneticSpoken: 'श्री वल्लभाचार्य जी',
+    category: 'pushtimarg_names',
+    notes: 'आद्य जगद्गुरु महाप्रभुजी',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-6',
+    word: 'श्रीगुसाईंजी',
+    writtenForm: 'श्रीगुसाईंजी',
+    phoneticSpoken: 'श्री गुसाईं जी',
+    category: 'pushtimarg_names',
+    notes: 'श्रीविट्ठलनाथजी प्रभुचरण',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-7',
+    word: 'श्रीयमुनाजी',
+    writtenForm: 'श्रीयमुनाजी',
+    phoneticSpoken: 'श्री यमुना जी',
+    category: 'pushtimarg_names',
+    notes: 'पुष्टिमार्ग की चतुर्थ पटरानी एवं कृपामयी स्वामिनी',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-8',
+    word: 'श्रीगिरिराजजी',
+    writtenForm: 'श्रीगिरिराजजी',
+    phoneticSpoken: 'श्री गिरिराज जी',
+    category: 'pushtimarg_names',
+    notes: 'श्री गोवर्धन पर्वत / हरिवंश स्वरूप',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-9',
+    word: 'नवनीतप्रियाजी',
+    writtenForm: 'नवनीतप्रियाजी',
+    phoneticSpoken: 'नवनीत प्रिया जी',
+    category: 'pushtimarg_names',
+    notes: 'श्री महाप्रभुजी के गृह सेवित स्वरूप',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-10',
+    word: 'मथुरेशजी',
+    writtenForm: 'मथुरेशजी',
+    phoneticSpoken: 'मथुरेश जी',
+    category: 'pushtimarg_names',
+    notes: 'प्रथम निधि स्वरूप (कोटा)',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-11',
+    word: 'विट्ठलनाथजी',
+    writtenForm: 'विट्ठलनाथजी',
+    phoneticSpoken: 'विट्ठल नाथ जी',
+    category: 'pushtimarg_names',
+    notes: 'श्रीगुसाईंजी प्रभुचरण',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-12',
+    word: 'गोकुलनाथजी',
+    writtenForm: 'गोकुलनाथजी',
+    phoneticSpoken: 'गोकुल नाथ जी',
+    category: 'pushtimarg_names',
+    notes: 'चतुर्थ बालक श्री गोकुलनाथजी',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-13',
+    word: 'दामोदरदास',
+    writtenForm: 'दामोदरदास',
+    phoneticSpoken: 'दामोदर दास',
+    category: 'pushtimarg_names',
+    notes: 'दामोदरदास हरसानी (प्रथम कृपापात्र वैष्णव)',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+
+  // -------------------------------------------------------------------------
+  // 2. पुष्टिमार्गीय तत्व, भाव एवं सिद्धांत (Core Principles & Concepts)
+  // -------------------------------------------------------------------------
+  {
+    id: 'dict-14',
+    word: 'पुष्टिमार्ग',
+    writtenForm: 'पुष्टिमार्ग',
+    phoneticSpoken: 'पुष्टि मार्ग',
+    category: 'pushtimarg_names',
+    notes: 'भगवान के अनुग्रह (पुष्टि) का भक्ति मार्ग',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-15',
+    word: 'वैष्णव',
+    writtenForm: 'वैष्णव',
+    phoneticSpoken: 'वैष्णव',
+    category: 'pushtimarg_names',
+    notes: 'भगवान विष्णु/कृष्ण के अनन्य सेवक',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-16',
+    word: 'सेवा',
+    writtenForm: 'सेवा',
+    phoneticSpoken: 'सेवा',
+    category: 'general',
+    notes: 'तनु-वित्त-मानसी भगवद् सेवा',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-17',
+    word: 'कीर्तन',
+    writtenForm: 'कीर्तन',
+    phoneticSpoken: 'कीर्तन',
+    category: 'general',
+    notes: 'राग-रागिनी अनुसार भगवद् यशगान',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-18',
+    word: 'मनोरथ',
+    writtenForm: 'मनोरथ',
+    phoneticSpoken: 'मनोरथ',
+    category: 'general',
+    notes: 'ठाकुरजी के सुखार्थ उत्सव आयोजन',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-19',
+    word: 'अष्टसखा',
+    writtenForm: 'अष्टसखा',
+    phoneticSpoken: 'अष्ट सखा',
+    category: 'pushtimarg_names',
+    notes: 'श्रीनाथजी के आठ परम सखा कीर्तनकार',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-20',
+    word: 'नवनिधि',
+    writtenForm: 'नवनिधि',
+    phoneticSpoken: 'नव निधि',
+    category: 'pushtimarg_names',
+    notes: 'पुष्टिमार्ग के नौ प्रधान स्वरूप',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-21',
+    word: 'नव निधि',
+    writtenForm: 'नव निधि',
+    phoneticSpoken: 'नव निधि',
+    category: 'pushtimarg_names',
+    notes: 'पुष्टिमार्ग के नौ स्वरूप',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+
+  // -------------------------------------------------------------------------
+  // 3. ब्रज मण्डल एवं लीला स्थल (Braj Mandal & Sacred Geography)
+  // -------------------------------------------------------------------------
+  {
+    id: 'dict-22',
+    word: 'ब्रज',
+    writtenForm: 'ब्रज',
+    phoneticSpoken: 'ब्रज',
+    category: 'braj_bhasha',
+    notes: 'श्रीकृष्ण की पावन लीला भूमि',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-23',
+    word: 'गोवर्धन',
+    writtenForm: 'गोवर्धन',
+    phoneticSpoken: 'गोवर्धन',
+    category: 'leela_places',
+    notes: 'श्री गिरिराज गोवर्धन',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-24',
+    word: 'वृन्दावन',
+    writtenForm: 'वृन्दावन',
+    phoneticSpoken: 'वृन्दावन',
+    category: 'leela_places',
+    notes: 'रास एवं निकुंज लीला स्थल',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-25',
+    word: 'बरसाना',
+    writtenForm: 'बरसाना',
+    phoneticSpoken: 'बरसाना',
+    category: 'leela_places',
+    notes: 'श्रीमती राधिका जी का प्राकट्य धाम',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-26',
+    word: 'नन्दगाँव',
+    writtenForm: 'नन्दगाँव',
+    phoneticSpoken: 'नन्द गाँव',
+    category: 'leela_places',
+    notes: 'नन्दबाबा का गृह धाम',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-27',
+    word: 'गोकुल',
+    writtenForm: 'गोकुल',
+    phoneticSpoken: 'गोकुल',
+    category: 'leela_places',
+    notes: 'श्री महाप्रभुजी का बैठक धाम एवं बाललीला स्थल',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+
+  // -------------------------------------------------------------------------
+  // 4. नित्यपाठ, स्तोत्र एवं षोडशग्रन्थ (Shloka, Stotra & Scripture Titles)
+  // -------------------------------------------------------------------------
+  {
+    id: 'dict-28',
+    word: 'मंगलाचरणम्',
+    writtenForm: 'मंगलाचरणम्',
+    phoneticSpoken: 'मंगला चरणम',
+    category: 'shloka_stotra',
+    notes: 'पाठारम्भ में किया जाने वाला स्तुति गान',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-29',
+    word: 'श्रीयमुनाष्टकम्',
+    writtenForm: 'श्रीयमुनाष्टकम्',
+    phoneticSpoken: 'श्री यमुनाष्टकम',
+    category: 'shloka_stotra',
+    notes: 'श्री महाप्रभुजी रचित श्रीयमुना स्तुति (८ श्लोक)',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-30',
+    word: 'श्रीसर्वोत्तम स्तोत्रम्',
+    writtenForm: 'श्रीसर्वोत्तम स्तोत्रम्',
+    phoneticSpoken: 'श्री सर्वोत्तम स्तोत्रम',
+    category: 'shloka_stotra',
+    notes: 'श्रीगुसाईंजी रचित १०८ नामावली स्तोत्र',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-31',
+    word: 'सर्वोत्तमस्तोत्रम्',
+    writtenForm: 'सर्वोत्तमस्तोत्रम्',
+    phoneticSpoken: 'सर्वोत्तम स्तोत्रम',
+    category: 'shloka_stotra',
+    notes: 'सर्वोत्तम स्तोत्र',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-32',
+    word: 'श्रीवल्लभाष्टकम्',
+    writtenForm: 'श्रीवल्लभाष्टकम्',
+    phoneticSpoken: 'श्री वल्लभाष्टकम',
+    category: 'shloka_stotra',
+    notes: 'श्री वल्लभाचार्य जी की अष्टक स्तुति',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-33',
+    word: 'चतुःश्लोकी',
+    writtenForm: 'चतुःश्लोकी',
+    phoneticSpoken: 'चतुः श्लोकी',
+    category: 'shloka_stotra',
+    notes: 'षोडश ग्रन्थ का प्रथम ग्रन्थ (४ श्लोक)',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-34',
+    word: 'कृष्णाश्रय',
+    writtenForm: 'कृष्णाश्रय',
+    phoneticSpoken: 'कृष्ण आश्रय',
+    category: 'shloka_stotra',
+    notes: 'कलियुग में एकमात्र श्रीकृष्ण का आश्रय',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-35',
+    word: 'मधुराष्टकम्',
+    writtenForm: 'मधुराष्टकम्',
+    phoneticSpoken: 'मधुराष्टकम',
+    category: 'shloka_stotra',
+    notes: 'अधरं मधुरं वदनं मधुरं...',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-36',
+    word: 'सिद्धांतमुक्तावली',
+    writtenForm: 'सिद्धांतमुक्तावली',
+    phoneticSpoken: 'सिद्धांत मुक्तावली',
+    category: 'shloka_stotra',
+    notes: 'षोडश ग्रन्थ',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-37',
+    word: 'भक्तिवर्धिनी',
+    writtenForm: 'भक्तिवर्धिनी',
+    phoneticSpoken: 'भक्ति वर्धिनी',
+    category: 'shloka_stotra',
+    notes: 'षोडश ग्रन्थ',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+
+  // -------------------------------------------------------------------------
+  // 5. अष्टसखा कीर्तनकार नाम (Ashta Sakha Kirtankars)
+  // -------------------------------------------------------------------------
+  {
+    id: 'dict-38',
+    word: 'सूरदासजी',
+    writtenForm: 'सूरदासजी',
+    phoneticSpoken: 'सूरदास जी',
+    category: 'pushtimarg_names',
+    notes: 'अष्टसखा शिरोमणि भक्त सूरदास जी',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-39',
+    word: 'कुम्भनदासजी',
+    writtenForm: 'कुम्भनदासजी',
+    phoneticSpoken: 'कुम्भन दास जी',
+    category: 'pushtimarg_names',
+    notes: 'अष्टसखा (संतन को कहा सीकरी सों काम)',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-40',
+    word: 'परमानन्ददासजी',
+    writtenForm: 'परमानन्ददासजी',
+    phoneticSpoken: 'परमानन्द दास जी',
+    category: 'pushtimarg_names',
+    notes: 'अष्टसखा बाललीला पदकार',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-41',
+    word: 'कृष्णदासजी',
+    writtenForm: 'कृष्णदासजी',
+    phoneticSpoken: 'कृष्ण दास जी',
+    category: 'pushtimarg_names',
+    notes: 'अष्टसखा अधिकारी जी',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-42',
+    word: 'नन्ददासजी',
+    writtenForm: 'नन्ददासजी',
+    phoneticSpoken: 'नन्द दास जी',
+    category: 'pushtimarg_names',
+    notes: 'श्रीगुसाईंजी के सखा (और कवि गढ़िया नन्ददास जड़िया)',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-43',
+    word: 'गोविन्दस्वामी',
+    writtenForm: 'गोविन्दस्वामी',
+    phoneticSpoken: 'गोविन्द स्वामी',
+    category: 'pushtimarg_names',
+    notes: 'अष्टसखा कदंब खंडी',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-44',
+    word: 'छीतस्वामी',
+    writtenForm: 'छीतस्वामी',
+    phoneticSpoken: 'छीत स्वामी',
+    category: 'pushtimarg_names',
+    notes: 'अष्टसखा बीरबल पुरोहित',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+  {
+    id: 'dict-45',
+    word: 'चतुर्भुजदासजी',
+    writtenForm: 'चतुर्भुजदासजी',
+    phoneticSpoken: 'चतुर्भुज दास जी',
+    category: 'pushtimarg_names',
+    notes: 'कुम्भनदासजी के सुपुत्र एवं अष्टसखा',
+    isApproved: true,
+    lastUpdated: '2026-08-30',
+  },
+];
+
+/**
+ * Applies the approved pronunciation dictionary substitutions onto the raw Devanagari text.
+ */
+export function applyPronunciationDictionary(
+  rawText: string,
+  dictionary: PronunciationEntry[]
+): { processedText: string; matchedWords: string[] } {
+  if (!rawText) return { processedText: '', matchedWords: [] };
+
+  let processed = rawText;
+  const matchedWords: string[] = [];
+
+  // Sort dictionary entries by word length descending so compound phrases match before sub-words
+  const activeEntries = dictionary
+    .filter((entry) => entry.isApproved)
+    .sort((a, b) => b.word.length - a.word.length);
+
+  activeEntries.forEach((entry) => {
+    const replacement = entry.phoneticReplacement || entry.phoneticSpoken;
+    if (!entry.word || !replacement) return;
+
+    // Use global replacement for the word
+    if (processed.includes(entry.word)) {
+      matchedWords.push(entry.word);
+      const escaped = entry.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escaped, 'g');
+      processed = processed.replace(regex, replacement);
+    }
+  });
+
+  return { processedText: processed, matchedWords: Array.from(new Set(matchedWords)) };
+}

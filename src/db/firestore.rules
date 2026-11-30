@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (request.auth.token.role == 'super_admin' ||
+         request.auth.token.role == 'admin' ||
+         request.auth.token.email in ['admin@balbodhini.org', 'anjaliagrawal600@gmail.com']);
+    }
+
+    // 1. VOICE_PROFILES (Vaani, Meera, Madhav, Keshav)
+    // Public read for all app learners; writes restricted to Administrators
+    match /voice_profiles/{voiceId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 2. PRONUNCIATION_RULES (Phonetic dictionary)
+    // Public read of approved rules for synthesis; editorial writes by Admins/Scholars
+    match /pronunciation_rules/{ruleId} {
+      allow read: if resource.data.isApproved == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // 3. AUDIO_ASSETS (Verified canonical audio tracks)
+    // Public read for learners; production/approval writes by Admins
+    match /audio_assets/{assetId} {
+      allow read: if resource.data.status in ['ready', 'approved'] || isAdmin();
+      allow create, update: if isAuthenticated();
+      allow delete: if isAdmin();
+    }
+
+    // 4. AUDIO_JOBS (TTS Generation queue)
+    // Authenticated users and administrators can queue and monitor jobs
+    match /audio_jobs/{jobId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if isAdmin();
+    }
+  }
+}

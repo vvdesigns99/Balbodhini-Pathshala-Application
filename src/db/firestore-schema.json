@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BalbodhiniPathshalaAudioFirestoreSchema",
+  "description": "Firestore NoSQL Document Schema for Audio Assets, Voice Profiles, Pronunciation Rules, and Audio Jobs",
+  "collections": {
+    "voice_profiles": {
+      "path": "/voice_profiles/{voiceId}",
+      "description": "Curated Indian Voice Profiles (Vaani, Meera, Madhav, Keshav)",
+      "documentId": "CuratedVoiceId ('vaani' | 'meera' | 'madhav' | 'keshav')",
+      "fields": {
+        "id": { "type": "string", "enum": ["vaani", "meera", "madhav", "keshav"] },
+        "nameDevanagari": { "type": "string" },
+        "nameEnglish": { "type": "string" },
+        "titleDevanagari": { "type": "string" },
+        "titleEnglish": { "type": "string" },
+        "gender": { "type": "string", "enum": ["female", "male"] },
+        "role": { "type": "string" },
+        "characterDescription": { "type": "string" },
+        "bestSuitedFor": { "type": "string" },
+        "recommendedMode": { "type": "string", "enum": ["learning", "story", "recitation", "repeat"] },
+        "supportedModes": { "type": "array", "items": { "type": "string" } },
+        "acoustics": {
+          "type": "object",
+          "properties": {
+            "pitchMultiplier": { "type": "number", "minimum": 0.3, "maximum": 2.5 },
+            "rateMultiplier": { "type": "number", "minimum": 0.4, "maximum": 2.5 },
+            "volumeMultiplier": { "type": "number", "minimum": 0.1, "maximum": 1.5 },
+            "sampleRateHz": { "type": "integer" }
+          },
+          "required": ["pitchMultiplier", "rateMultiplier", "volumeMultiplier", "sampleRateHz"]
+        },
+        "providerConfig": {
+          "type": "object",
+          "properties": {
+            "provider": { "type": "string" },
+            "geminiVoice": { "type": "string" },
+            "neuralVoiceId": { "type": "string" },
+            "browserVoiceFallbackMatch": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["provider", "geminiVoice", "neuralVoiceId"]
+        },
+        "sample": {
+          "type": "object",
+          "properties": {
+            "phraseDevanagari": { "type": "string" },
+            "phraseEnglishTransliteration": { "type": "string" },
+            "audioUrl": { "type": "string" },
+            "durationSeconds": { "type": "number" }
+          },
+          "required": ["phraseDevanagari"]
+        },
+        "isCurated": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "isDefault": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameDevanagari", "nameEnglish", "gender", "recommendedMode", "acoustics", "providerConfig", "isCurated", "isActive"]
+    },
+    "pronunciation_rules": {
+      "path": "/pronunciation_rules/{ruleId}",
+      "description": "Pushtimarg and Sanskrit phonetic dictionary rules",
+      "documentId": "string (e.g. 'rule-shrinathji')",
+      "fields": {
+        "id": { "type": "string" },
+        "word": { "type": "string" },
+        "writtenForm": { "type": "string" },
+        "phoneticReplacement": { "type": "string" },
+        "ipa": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["pushtimarg_names", "shloka_stotra", "braj_bhasha", "leela_places", "seva_terminology", "general"]
+        },
+        "applicableVoiceIds": { "type": "array", "items": { "type": "string" } },
+        "applicableReadingModes": { "type": "array", "items": { "type": "string" } },
+        "matchType": { "type": "string", "enum": ["exact", "word_boundary", "regex", "contains"] },
+        "caseSensitive": { "type": "boolean" },
+        "priority": { "type": "integer" },
+        "notes": { "type": "string" },
+        "referenceAudioUrl": { "type": "string" },
+        "isApproved": { "type": "boolean" },
+        "approvedBy": { "type": "string" },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastUpdated": { "type": "string" }
+      },
+      "required": ["id", "word", "phoneticReplacement", "category", "isApproved"]
+    },
+    "audio_assets": {
+      "path": "/audio_assets/{assetId}",
+      "description": "Finished, verified devotional audio tracks",
+      "documentId": "string (e.g. 'asset_lesson1_keshav_v1')",
+      "fields": {
+        "id": { "type": "string" },
+        "contentId": { "type": "string" },
+        "contentType": {
+          "type": "string",
+          "enum": ["lesson", "story", "daily_shlok", "panchang", "kirtan", "custom"]
+        },
+        "title": { "type": "string" },
+        "voiceId": { "type": "string", "enum": ["vaani", "meera", "madhav", "keshav"] },
+        "readingMode": { "type": "string", "enum": ["learning", "story", "recitation", "repeat"] },
+        "audioUrl": { "type": "string" },
+        "storagePath": { "type": "string" },
+        "format": { "type": "string", "enum": ["wav", "mp3", "ogg", "aac"] },
+        "durationSeconds": { "type": "number", "minimum": 0 },
+        "fileSizeBytes": { "type": "integer" },
+        "version": { "type": "integer", "minimum": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "generating", "ready", "approved", "error", "archived"]
+        },
+        "textHash": { "type": "string" },
+        "rawText": { "type": "string" },
+        "processedText": { "type": "string" },
+        "pronunciationRulesApplied": { "type": "array", "items": { "type": "string" } },
+        "speedMultiplier": { "type": "number" },
+        "pitchMultiplier": { "type": "number" },
+        "isVerified": { "type": "boolean" },
+        "verifiedBy": { "type": "string" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "approvedBy": { "type": "string" },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "jobId": { "type": "string" },
+        "metadata": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "contentId", "contentType", "voiceId", "readingMode", "audioUrl", "durationSeconds", "version", "status"]
+    },
+    "audio_jobs": {
+      "path": "/audio_jobs/{jobId}",
+      "description": "Background synthesis job queue",
+      "documentId": "string (e.g. 'job_1725451200_abc12')",
+      "fields": {
+        "id": { "type": "string" },
+        "contentId": { "type": "string" },
+        "contentTitle": { "type": "string" },
+        "contentType": {
+          "type": "string",
+          "enum": ["lesson", "story", "daily_shlok", "panchang", "kirtan", "custom"]
+        },
+        "voiceId": { "type": "string", "enum": ["vaani", "meera", "madhav", "keshav"] },
+        "readingMode": { "type": "string", "enum": ["learning", "story", "recitation", "repeat"] },
+        "inputRawText": { "type": "string" },
+        "inputProcessedText": { "type": "string" },
+        "speedMultiplier": { "type": "number" },
+        "pitchMultiplier": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "generating", "ready", "approved", "error", "cancelled"]
+        },
+        "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "priority": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "attempts": { "type": "integer" },
+        "maxAttempts": { "type": "integer" },
+        "error": { "type": ["string", "null"] },
+        "audioAssetId": { "type": ["string", "null"] },
+        "durationSeconds": { "type": "number" },
+        "audioUrl": { "type": "string" },
+        "pronunciationRulesMatched": { "type": "array", "items": { "type": "string" } },
+        "queuedAt": { "type": "string", "format": "date-time" },
+        "startedAt": { "type": ["string", "null"], "format": "date-time" },
+        "completedAt": { "type": ["string", "null"], "format": "date-time" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "contentId", "contentTitle", "voiceId", "readingMode", "inputRawText", "status", "progress"]
+    }
+  },
+  "compositeIndexes": [
+    {
+      "collectionGroup": "audio_assets",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "contentId", "order": "ASCENDING" },
+        { "fieldPath": "voiceId", "order": "ASCENDING" },
+        { "fieldPath": "readingMode", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "audio_assets",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "updatedAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "audio_jobs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "priority", "order": "DESCENDING" },
+        { "fieldPath": "queuedAt", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "pronunciation_rules",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "category", "order": "ASCENDING" },
+        { "fieldPath": "isApproved", "order": "ASCENDING" },
+        { "fieldPath": "priority", "order": "DESCENDING" }
+      ]
+    }
+  ]
+}
