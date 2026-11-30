@@ -1,0 +1,1 @@
+Balbodhini Pathshala is an educational application designed to make Vaishnav spiritual and cultural education accessible and structured for students. The app organizes the traditional Pathshala syllabus into easy-to-navigate lessons, study materials, and learning modules, helping students stay engaged with their curriculum both inside and outside the classroom.
